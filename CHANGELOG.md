@@ -95,6 +95,8 @@ First public version.
 
 ### Fixed
 
+- `carveout ui --port` rejects values outside 0 to 65535 with a usage error (exit 2) instead of
+  crashing with a traceback (#101).
 - Facts that give the same name twice, once nested and once dotted (`seller: {affiliate: ...}` and
   `seller.affiliate`), are rejected with `InputError` instead of the last one silently winning (#95).
 - The MCP tools accept only bare pack ids and keep server paths out of results and errors
