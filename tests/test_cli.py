@@ -269,4 +269,3 @@ def test_ui_port_out_of_range_is_usage_error():
         r = runner.invoke(app, ["ui", "--port", bad, "--no-browser"])
         assert r.exit_code == 2, r.output
         assert "--port" in r.output
-
