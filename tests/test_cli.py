@@ -262,3 +262,15 @@ def test_check_deeply_nested_facts_is_invalid_facts(tmp_path):
     assert r.exit_code == 1, r.output
     assert json.loads(r.stdout)["error"]["type"] == "invalid_facts"
     assert "Traceback" not in r.output
+
+
+def test_ui_port_out_of_range_is_usage_error():
+    for bad in ("70000", "-1"):
+        r = runner.invoke(app, ["ui", "--port", bad, "--no-browser"])
+        assert r.exit_code == 2, r.output
+        assert "--port" in r.output
+
+
+
+
+
